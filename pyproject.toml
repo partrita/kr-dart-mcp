@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kr-dart-mcp"
+version = "0.1.0"
+description = "MCP server for Korean DART disclosures, financial statements and major shareholders."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Kim Taeyun" }]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "dart",
+    "opendart",
+    "korea",
+    "finance",
+    "disclosure",
+    "stock",
+    "llm",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "mcp[cli]>=1.2",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+kr-dart-mcp = "kr_dart_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/partrita/kr-dart-mcp"
+Issues = "https://github.com/partrita/kr-dart-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kr_dart_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m 'not live'"
+markers = ["live: calls the real OpenDART API (needs DART_API_KEY)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
