@@ -6,11 +6,9 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-compatible-6f42c1)](https://modelcontextprotocol.io)
-<!-- PyPI badge: enable after the first release
 [![PyPI](https://img.shields.io/badge/pypi-kr--dart--mcp-blue)](https://pypi.org/project/kr-dart-mcp/)
--->
 
-Give Claude Desktop, Claude Code, Cursor or any MCP-compatible agent the four questions an
+Give Claude Desktop, Claude Code, Cursor, Antigravity, Codex, OpenCode or any MCP-compatible agent the four questions an
 analyst asks about a Korean listed company: **what is its DART code**, **what did it just
 file**, **how is it doing**, and **who owns it**.
 
@@ -39,7 +37,7 @@ tools that return compact, agent-friendly JSON.
 ## Quick start
 
 ```bash
-# Run without installing (once released)
+# Run without installing
 uvx kr-dart-mcp
 
 # or install it into a project
@@ -81,6 +79,73 @@ export DART_API_KEY="your-40-character-key"
 ```bash
 claude mcp add dart --env DART_API_KEY=your-key -- uvx kr-dart-mcp
 ```
+
+### Antigravity CLI (`agy`)
+
+Global `~/.gemini/config/mcp_config.json` (or `.agents/mcp_config.json` for one workspace):
+
+```json
+{
+  "mcpServers": {
+    "dart": {
+      "command": "uvx",
+      "args": ["kr-dart-mcp"],
+      "env": {
+        "DART_API_KEY": "your-40-character-key"
+      }
+    }
+  }
+}
+```
+
+### Codex CLI (`codex`)
+
+`~/.codex/config.toml` (global) or `.codex/config.toml` (project):
+
+```toml
+[mcp_servers.dart]
+command = "uvx"
+args = ["kr-dart-mcp"]
+
+[mcp_servers.dart.env]
+DART_API_KEY = "your-40-character-key"
+```
+
+The same entry from the shell:
+
+```bash
+codex mcp add dart --env DART_API_KEY=your-key -- uvx kr-dart-mcp
+```
+
+### OpenCode CLI (`opencode`)
+
+```bash
+opencode mcp add dart --env DART_API_KEY=your-key -- uvx kr-dart-mcp
+```
+
+or by hand in `~/.config/opencode/opencode.jsonc` (or the project's `opencode.jsonc`):
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "dart": {
+        "type": "local",
+        "command": ["uvx", "kr-dart-mcp"],
+        "environment": {
+          "DART_API_KEY": "{env:DART_API_KEY}"
+        }
+      }
+    }
+  }
+}
+```
+
+`{env:DART_API_KEY}` is read from the environment OpenCode starts in, so export the key
+before launching it. With `opencode mcp add`, add `--global` to write the global config
+instead of the project one.
+
 
 ---
 
