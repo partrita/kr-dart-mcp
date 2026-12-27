@@ -18,7 +18,8 @@ there, and OpenDART exposes it as a free JSON API. This server wraps that API in
 tools that return compact, agent-friendly JSON.
 
 > 한국어 요약은 [아래](#한국어-요약)에 있습니다.
-
+> Read the overview post on [dev.to](https://dev.to/ehottl/kr-dart-mcp-an-mcp-server-for-korean-dart-filings-5a0).
+> 
 ---
 
 ## Why not call the OpenDART API directly?
@@ -327,6 +328,17 @@ period, sorted by closing stake and capped by `limit`.
 
 ---
 
+## Example prompts
+
+Once connected to Claude Desktop, Claude Code, or Cursor, you can ask questions like:
+
+- **"삼성전자의 DART 고유번호를 찾고, 최근 30일 정기공시 목록을 보여줘."**
+  → Calls `search_company(query="삼성전자")` then `list_disclosures(company="00126380", days=30, disclosure_type="periodic")`.
+- **"005930의 2025년 연결 기준 매출·영업이익·당기순이익을 전년 대비로 요약해줘."**
+  → Calls `get_financial_summary(company="005930", year=2025, report="annual", consolidated=True)`.
+- **"삼성전자 최대주주 및 특수관계인의 기초·기말 지분율을 정리해줘."**
+  → Calls `get_major_shareholders(company="005930", year=2025, report="annual")`.
+  
 ## Design notes
 
 - **Errors never raise.** A missing key, a bad company name or an upstream `status: 010`
